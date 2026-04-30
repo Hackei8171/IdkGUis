@@ -1,19 +1,16 @@
-local correctKey = "ABC123" -- change this to your key
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu'))()
 
-local textBox = script.Parent:WaitForChild("TextBox")
-local statusLabel = script.Parent:WaitForChild("TextLabel")
-local button = script.Parent:WaitForChild("TextButton")
+local Window = Rayfield:CreateWindow({
+   Name = "My Exploit GUI",
+   LoadingTitle = "Loading...",
+   LoadingSubtitle = "by YourName",
+})
 
-button.MouseButton1Click:Connect(function()
-    local input = textBox.Text
-    
-    if input == correctKey then
-        statusLabel.Text = "Access Granted!"
-        
-        -- Close the GUI
-        script.Parent.Parent.Enabled = false
-        -- or: script.Parent.Parent:Destroy()
-    else
-        statusLabel.Text = "Invalid Key"
-    end
-end)
+local Tab = Window:CreateTab("Main Features", 4483362458) -- Icon ID
+
+local Button = Tab:CreateButton({
+   Name = "Speed Boost",
+   Callback = function()
+       game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 100
+   end,
+})
