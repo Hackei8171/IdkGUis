@@ -1,0 +1,19 @@
+local correctKey = "ABC123" -- change this to your key
+
+local textBox = script.Parent:WaitForChild("TextBox")
+local statusLabel = script.Parent:WaitForChild("TextLabel")
+local button = script.Parent:WaitForChild("TextButton")
+
+button.MouseButton1Click:Connect(function()
+    local input = textBox.Text
+    
+    if input == correctKey then
+        statusLabel.Text = "Access Granted!"
+        
+        -- Close the GUI
+        script.Parent.Parent.Enabled = false
+        -- or: script.Parent.Parent:Destroy()
+    else
+        statusLabel.Text = "Invalid Key"
+    end
+end)
